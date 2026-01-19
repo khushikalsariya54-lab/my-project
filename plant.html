@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nature Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<style>
+
+      /* ===== MINIMAL CUSTOM COLORS ===== */
+.sf-bg-light{
+    background:#aac5ad;
+}
+.sf-bg-green{
+    background:#72976e;
+}
+.sf-bg-soft{
+    background:#eadfe1;
+}
+.sf-text-green{
+    color:#2e7d32;
+}
+.sf-pill{
+    background:#cfe3cf;
+    color:#2e7d32
+}
+.sf-radius{
+    border-radius:20px;
+}
+.sf-card-dark{
+    background:#2e4d32;
+    color:#fff;
+}
+
+/* ===== OUR VISION – 4 COLORED CARDS ===== */
+
+.sf-vision-1{
+    background: linear-gradient(135deg, #eaf4ea, #cfe3cf);
+    color:#2e4d32;
+}
+
+.sf-vision-2{
+    background: linear-gradient(135deg, #2e4d32, #4f7a52);
+    color:#ffffff;
+}
+
+.sf-vision-3{
+    background: linear-gradient(135deg, #6fa86f, #9fcb9f);
+    color:#ffffff;
+}
+
+.sf-vision-4{
+    background: linear-gradient(135deg, #f3f7f2, #dfeadf);
+    color:#2e4d32;
+}
+
+.sf-vision-2 h5,
+.sf-vision-3 h5{
+    color:#eaf6ea;
+}
+
+.sf-vision-2 p,
+.sf-vision-3 p{
+    color:#f1f5f1;
+}
+
+.btn-start{
+    background:#2e4d32;
+    color:#ffffff;
+    padding:12px 32px;
+    border-radius:30px;
+    font-weight:600;
+    border:none;
+}
+
+.btn-start:hover{
+    background:#1f3a25;
+    color:#ffffff;
+}
+
+/* ================= GLOBAL ================= */
+html{ scroll-behavior:smooth; }
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f5f5f5;
+    color:#333;
+}
+
+/* ================= TOP BAR ================= */
+/* ===== TOP HEADER (GREEN BAR) ===== */
+.top-bar{
+    background:#2e7d32;
+    color:#fff;
+    font-size:14px;
+    padding:6px 0;
+}
+
+.top-bar i{
+    margin-right:5px;
+    font-size:13px;        /* 🔥 icon chhota */
+    vertical-align:middle;
+}
+
+.top-bar a{
+    color:#fff;
+    text-decoration:none;
+}
+
+.top-bar a:hover{
+    color:#c8e6c9;
+}
+
+/* Center text */
+.top-center{
+    font-weight:500;
+    letter-spacing:.3px;
+}
+
+/* City select */
+.city-select{
+    background:#2e7d32;
+    color:#fff;
+    border:1px solid #fff;
+    border-radius:4px;
+    padding:4px 10px;
+    font-size:13px;
+    outline:none;
+}
+
+.city-select option{
+    color:#000;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+    display:flex;
+    align-items:center;
+    gap:1px;
+}
+
+.social-icons a{
+    margin:0;
+    font-size:10px;
+    color:#fff;
+}
+
+.social-icons a:hover{
+    color:#c8e6c9;
+}
+
+.social-icons i{
+    margin-right:0 !important;
+}
+
+.social-icons i{
+    font-size:15px;   /* thoda bada, clean look */
+}
+
+
+/* Responsive */
+@media(max-width:991px){
+    .top-bar .container{
+        flex-direction:column;
+        text-align:center;
+        gap:6px;
+    }
+    .top-right{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+    .city-select{
+        margin-bottom:5px;
+    }
+}
+/*====================end top bar==================*/
+
+/* ================= NAVBAR ================= */
+.navbar{
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+.navbar-brand{
+    font-weight:800;
+    color:#2e7d32!important;
+    font-size: medium;
+}
+.nav-link{
+    font-weight:550;
+    color:#333!important;
+}
+.nav-link:hover{ color:#2e7d32!important; }
+
+.dropdown-menu{
+    border-radius:12px;
+    border:none;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+.dropdown-item:hover{
+    background:#e8f5e9;
+    color:#2e7d32;
+}
+
+/* Desktop hover dropdown */
+@media(min-width:992px){
+    .nav-item.dropdown:hover>.dropdown-menu{ display:block; }
+}
+
+/* ================= BUTTON ================= */
+.btn-start{
+    background:linear-gradient(45deg,#43a047,#2e7d32);
+    color:#fff;
+    font-weight:600;
+    border-radius:30px;
+    padding:8px 22px;
+}
+.btn-start:hover{
+    background:linear-gradient(45deg,#2e7d32,#1b5e20);
+    transform:scale(1.05);
+}
+
+
+    body{
+    font-family: Arial, sans-serif;
+    background-color:#e0f2f1;
+    background-image:url('https://www.transparenttextures.com/patterns/leaves.png');
+    background-repeat:repeat;
+    background-size:100px 100px;
+}
+
+.gallery-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:18px;
+    cursor:pointer;
+    box-shadow:0 6px 20px rgba(0,0,0,0.1);
+    transition:transform .3s;
+}
+
+.gallery-card:hover{
+    transform:scale(1.03);
+}
+
+.gallery-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:transform .5s;
+}
+
+.gallery-card:hover img{
+    transform:scale(1.1);
+}
+
+.img-title{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    background:rgba(0,100,0,0.5);
+    color:#fff;
+    text-align:center;
+    padding:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.modal-content{
+    border-radius:20px;
+}
+
+.carousel-inner img{
+    height:450px;
+    object-fit:cover;
+    border-radius:16px;
+}
+
+@media(max-width:576px){
+    .carousel-inner img{
+        height:260px;
+    }
+}
+
+
+/* ================= FOOTER (SAME AS YOURS) ================= */
+.footer{
+    background:#1b5e20;
+    color:#e8f5e9;
+}
+
+.footer h5{
+    font-weight:700;
+    color:#fff;
+}
+
+.footer a{
+    color:#e8f5e9;
+    text-decoration:none;
+}
+.footer a:hover{
+    color:#a5d6a7;
+}
+
+.social-icons a{
+    font-size:20px;
+    margin-right:15px;
+    color:#fff;
+}
+.social-icons a:hover{
+    color:#81c784;
+}
+
+.footer-bottom{
+    background:#0f3d14;
+    color:#c8e6c9;
+    font-size:13px;
+}
+</style>
+
+<body>
+
+
+             <div id="homepage-start"></div>
+<!-- TOP BAR -->
+<!-- ===== TOP GREEN HEADER ===== -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <!-- LEFT -->
+    <div class="top-left">
+      <i class="bi bi-envelope"></i> info@sustainable.in
+      <span class="mx-2">|</span>
+      <i class="bi bi-shield-check"></i> Verify Certificate
+    </div>
+
+    <!-- CENTER -->
+    <div class="top-center d-none d-lg-block">
+      HAVE ANY QUESTION ? +91 97140 48905
+    </div>
+
+    <!-- RIGHT -->
+    <div class="top-right d-flex align-items-center">
+      <select class="city-select me-3">
+        <option>Select City : Surat</option>
+        <option>Select City : Navsari</option>
+        <option>Select City : Ahmedabad</option>
+      </select>
+<div class="social-icons">
+
+  <a href="https://unsplash.com/s/photos/nature" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-instagram"></i>
+  </a>
+
+  <a href="https://www.facebook.com/groups/270057916953034/" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-facebook"></i>
+  </a>
+
+  <a href="https://x.com/BeautyNature___?lang=en" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-twitter-x"></i>
+  </a>
+
+  <a href="https://chromewebstore.google.com/category/themes/nature?pli=1" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-google"></i>
+  </a>
+
+  <a href="https://www.nature-in.in/" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-linkedin"></i>
+  </a>
+
+  <a href="https://www.youtube.com/wondersofnature" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-youtube"></i>
+  </a>
+
+  <a href="https://wa.me/919714048905" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+</div>
+
+    </div>
+
+  </div>
+</div>
+<!-- ===== END TOP HEADER ===== -->
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white">
+<div class="container">
+<a class="navbar-brand me-5" href="#">🌱 A SUSTAINABLE FUTURE</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU + BUTTON RIGHT -->
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<!-- HOME -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="index.html">HOME</a>
+</li>
+
+<!-- ABOUT -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">PAGES</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="about.html">about us</a></li>
+<li><a class="dropdown-item" href="plans.html">future  plans</a></li>
+<!-- SUBMENU  PLANTS & TREES     -->
+
+<li class="dropdown-submenu">
+<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">
+  PLANTS & TREES
+</a>
+<ul class="dropdown-menu dropdown-submenu">
+<li><a class="dropdown-item" href="https://www.bing.com/search?qs=SC&pq=indore+plants+img&sk=CSYN1&sc=4-17&pglt=43&q=indoor+plants+images&cvid=ab34b36201b243119cf220ca8a9b0187&gs_lcrp=EgRlZGdlKgYIARAAGEAyBggAEEUYOTIGCAEQABhAMgYIAhAAGEAyBggDEAAYQNIBCTEwMzc4ajBqMagCALACAA&FORM=ANNTA1&PC=U531">Indoor Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=outdoor+plants+images&form=HDRSC3&first=1 ">Outdoor Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=medicinal+plants+images&form=HDRSC3&first=1">Medicinal Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=Air+Purifying+Plants+images&form=HDRSC3&first=1">Air Purifying Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=fruit+trees+images&qs=CGS&pq=fruit+trees&sc=12-11&cvid=410E96107E574F4CABB1A33F6B3FBCC3&FORM=QBRE&sp=1&ghc=1&lq=0">Fruit trees</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=flowering+trees+images&qs=CGS&pq=flowering+trees&sc=12-15&cvid=C2F6B9B838C64007BF4E355CA87A0FAD&FORM=QBRE&sp=1&ghc=1&lq=0">Flowering trees</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=shade+trees+images&qs=CGS&pq=shade+trees&sc=12-11&cvid=2E704F2399244B0184F142A431F142F4&FORM=QBRE&sp=1&ghc=1&lq=0">Shade trees</a></li>
+</ul>
+</li>
+
+</ul>
+</li>
+
+
+<!-- SHOP -->
+<li class="nav-item">
+<a class="nav-link" href="shop.html" target="_self">BUY/SHOP</a>
+</li>
+
+<!-- GALLERY -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">GALLERY</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="natur.html">Nature Photos</a></li>
+<li><a class="dropdown-item" href="plant.html">Plant Photos</a></li>
+<li><a class="dropdown-item" href="eco.html">Eco Friendly Products photos</a></li>
+</ul>
+</li>
+
+
+<!-- BLOG -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">BLOG</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="blog.html">blog</a></li>
+<li><a class="dropdown-item" href="servies.html">all Services</a></li>
+<li><a class="dropdown-item" href="list.html">price list</a></li>
+<li><a class="dropdown-item" href="guides.html">gardening guides</a></li>
+</ul>
+</li>
+
+
+<!-- CONTACT -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="contect.html" data-bs-toggle="dropdown">CONTECT</a>
+</li>
+
+<!-- BUTTON -->
+<li class="nav-item ms-lg-3">
+<button class="btn btn-start" data-bs-toggle="modal" data-bs-target="#startForm">
+Get Started
+</button>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+<!-------heder end---------------------------------------------------------->
+
+<!--------------------------------------form start--------------------------------->
+<!-- GET STARTED FORM MODAL -->
+<div class="modal fade" id="startForm" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">🌱 Get Started With Us</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" placeholder="Enter your email">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Interested In</label>
+            <select class="form-select">
+              <option>Plants</option>
+              <option>Trees</option>
+              <option>Sustainable Living</option>
+              <option>Buying Plants</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="3" placeholder="Your message"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">
+            Submit
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!------------------------------------ end FORM MODAL------------------------------ -->
+
+<div class="container py-5">
+<h2 class="text-center fw-bold text-success mb-2">🌿 Plant Gallery 🌿</h2>
+<p class="text-center text-muted mb-5">Medicinal • Indoor • Outdoor • Flowering • Trees</p>
+
+<div class="row g-4">
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="0">
+    <img src=" https://rknurserygarden.com/wp-content/uploads/2025/05/TT.jpg " loading="lazy">
+    <div class="img-title">Tulsi</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="1">
+    <img src=" https://media.istockphoto.com/id/1247359811/photo/close-up-of-snake-plants-for-sale.jpg?s=612x612&w=0&k=20&c=brRA3ebqEPedSxm_oOaeGKKtJwfSbUFdGqQRH2UJCXc= " loading="lazy">
+    <div class="img-title">Snake Plant</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="2">
+    <img src=" https://t4.ftcdn.net/jpg/02/11/80/11/360_F_211801149_zipORH1KyVj4p8T4QoGjJGF9AC8HBJ01.jpg " loading="lazy">
+    <div class="img-title">Hibiscus
+</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="3">
+    <img src=" https://media.istockphoto.com/id/1302923231/photo/blooming-white-flowers-spathiphyllum.jpg?s=612x612&w=0&k=20&c=kj5tEEcX3ri9dEeNXY_Wq9KmaEm6bCn1TZLhwVrfyNQ= " loading="lazy">
+    <div class="img-title">Peace Lily</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="4">
+    <img src="https://cdn.mos.cms.futurecdn.net/LaFhbtViRCXz8dhrR2sT4K.jpg " loading="lazy">
+    <div class="img-title">Jade Plant</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="5">
+    <img src=" https://wildlifenest.com/wp-content/uploads/2025/08/Neem-Tree-1.jpg " loading="lazy">
+    <div class="img-title">Neem Tree</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="6">
+    <img src=" https://t4.ftcdn.net/jpg/13/01/94/63/360_F_1301946335_46CHXJLUvPx28rG3APPfl1w5Yo79xTcw.jpg " loading="lazy">
+    <div class="img-title">Mango Tree</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="7">
+    <img src=" https://media.istockphoto.com/id/822066718/photo/flowers-of-a-red-rose-in-a-flower-garden-close-up.jpg?s=612x612&w=0&k=20&c=iM8OAd1MjMxqPA7djbL_bT5aUqPYUXn76AUrfYXUJG0= " loading="lazy">
+    <div class="img-title">Rose Plant</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="8">
+    <img src=" https://www.slurrp.com/web/_next/image?url=https%3A%2F%2Fimages.slurrp.com%2Fprodarticles%2Fsdcb0sa9vyj.webp%3Fimpolicy%3Dslurrp-20210601%26width%3D1200%26height%3D900%26q%3D75&w=3840&q=75 " loading="lazy">
+    <div class="img-title">Money Plant</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="9">
+    <img src=" https://www.shutterstock.com/image-photo/peppermint-herb-vegetables-cook-plant-260nw-1064767502.jpg " loading="lazy">
+    <div class="img-title">Mint</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="10">
+    <img src=" https://media.istockphoto.com/id/621917514/photo/great-banyan-tree-howrah-west-bengal-india.jpg?s=612x612&w=0&k=20&c=1jD0kgfROchNL6fP-_o24ZS8PR9Ue9ne3rlBW2tydxM= " loading="lazy">
+    <div class="img-title">Banyan Tree</div>
+  </div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+  <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#natureModal" data-bs-slide-to="11">
+    <img src=" https://static.vecteezy.com/system/resources/thumbnails/059/968/802/small/serene-lotus-bloom-a-symphony-of-pink-petals-rippling-water-and-tranquil-reflections-in-nature-s-embrace-a-captivating-floral-still-life-photo.jpeg " loading="lazy">
+    <div class="img-title">Lotus</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL (UNCHANGED) -->
+<div class="modal fade" id="natureModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3">
+      <h4 class="text-center text-success fw-bold mb-3">🌱 Nature Collection</h4>
+      <div id="natureCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <img src="https://rknurserygarden.com/wp-content/uploads/2025/05/TT.jpg " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src="  https://media.istockphoto.com/id/1247359811/photo/close-up-of-snake-plants-for-sale.jpg?s=612x612&w=0&k=20&c=brRA3ebqEPedSxm_oOaeGKKtJwfSbUFdGqQRH2UJCXc= " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src="  https://t4.ftcdn.net/jpg/02/11/80/11/360_F_211801149_zipORH1KyVj4p8T4QoGjJGF9AC8HBJ01.jpg " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src="https://media.istockphoto.com/id/1302923231/photo/blooming-white-flowers-spathiphyllum.jpg?s=612x612&w=0&k=20&c=kj5tEEcX3ri9dEeNXY_Wq9KmaEm6bCn1TZLhwVrfyNQ=" class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src="https://cdn.mos.cms.futurecdn.net/LaFhbtViRCXz8dhrR2sT4K.jpg " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src="https://wildlifenest.com/wp-content/uploads/2025/08/Neem-Tree-1.jpg " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src="https://t4.ftcdn.net/jpg/13/01/94/63/360_F_1301946335_46CHXJLUvPx28rG3APPfl1w5Yo79xTcw.jpg " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src=" https://media.istockphoto.com/id/822066718/photo/flowers-of-a-red-rose-in-a-flower-garden-close-up.jpg?s=612x612&w=0&k=20&c=iM8OAd1MjMxqPA7djbL_bT5aUqPYUXn76AUrfYXUJG0= " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src=" https://www.slurrp.com/web/_next/image?url=https%3A%2F%2Fimages.slurrp.com%2Fprodarticles%2Fsdcb0sa9vyj.webp%3Fimpolicy%3Dslurrp-20210601%26width%3D1200%26height%3D900%26q%3D75&w=3840&q=75 " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src=" https://www.shutterstock.com/image-photo/peppermint-herb-vegetables-cook-plant-260nw-1064767502.jpg " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src=" https://media.istockphoto.com/id/621917514/photo/great-banyan-tree-howrah-west-bengal-india.jpg?s=612x612&w=0&k=20&c=1jD0kgfROchNL6fP-_o24ZS8PR9Ue9ne3rlBW2tydxM= " class="d-block w-100">
+          </div>
+
+          <div class="carousel-item">
+            <img src=" https://static.vecteezy.com/system/resources/thumbnails/059/968/802/small/serene-lotus-bloom-a-symphony-of-pink-petals-rippling-water-and-tranquil-reflections-in-nature-s-embrace-a-captivating-floral-still-life-photo.jpeg " class="d-block w-100">
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#natureCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#natureCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+
+      <div class="text-center mt-3">
+        <button class="btn btn-outline-success" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer pt-5">
+<div class="container">
+<div class="row">
+
+<div class="col-lg-4 mb-4">
+<h5>🌱 A Sustainable Future</h5>
+<p>Promoting green energy and protecting nature for future generations.</p>
+</div>
+
+<div class="col-lg-4 mb-4">
+<h5>Quick Links</h5>
+<ul class="list-unstyled">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">Pages</a></li>
+<li><a href="shop.html">By/shop</a></li>
+<li><a href="natur.html">Gallery</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contect.html">Contect</a></li>
+</ul>
+</div>
+
+<div class="col-lg-4 col-md-12 mb-4">
+<h5 class="mb-3">Contact Us</h5>
+
+<p><i class="bi bi-geo-alt-fill me-2"></i>
+<a href="https://www.google.com/maps/place/Gujarat" target="_blank">Gujarat, India</a>
+</p>
+
+<p><i class="bi bi-telephone-fill me-2"></i>
+<a href="tel:+919714048905">+91 97140 48905</a>
+</p>
+
+<p><i class="bi bi-envelope-fill me-2"></i>
+<a href="mailto:info@sustainable.in">info@sustainable.in</a>
+</p>
+
+<div class="social-icons mt-3">
+<a href="https://www.facebook.com/groups/270057916953034/" target="_blank"><i class="bi bi-facebook"></i></a>
+<a href="https://unsplash.com/s/photos/nature" target="_blank"><i class="bi bi-instagram"></i></a>
+<a href="https://x.com/BeautyNature___?lang=en" target="_blank"><i class="bi bi-twitter-x"></i></a>
+<a href="https://www.youtube.com/wondersofnature" target="_blank"><i class="bi bi-youtube"></i></a>
+<a href="https://wa.me/919714048905" target="_blank"><i class="bi bi-whatsapp"></i></a>
+</div>
+
+</div>
+</div>
+
+<div class="footer-bottom text-center py-3">
+© 2026 | Designed by <strong>Khushi Kalsariya</strong>
+</div>
+</footer>
+
+</body>
+</html>

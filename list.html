@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eco Service Price List</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+/* ================= GLOBAL ================= */
+html{ scroll-behavior:smooth; }
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f5f5f5;
+    color:#333;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+    background:#2e7d32;
+    color:#fff;
+    font-size:14px;
+    padding:6px 0;
+}
+
+.top-bar i{
+    margin-right:5px;
+    font-size:13px;
+}
+
+.top-bar a{
+    color:#fff;
+    text-decoration:none;
+}
+
+.top-bar a:hover{
+    color:#c8e6c9;
+}
+
+.top-center{
+    font-weight:500;
+}
+
+.city-select{
+    background:#2e7d32;
+    color:#fff;
+    border:1px solid #fff;
+    border-radius:4px;
+    padding:4px 10px;
+    font-size:13px;
+}
+
+.social-icons{
+    display:flex;
+    align-items:center;
+}
+
+.social-icons a{
+    font-size:15px;
+    color:#fff;
+    margin-right:6px;
+}
+
+@media(max-width:991px){
+    .top-bar .container{
+        flex-direction:column;
+        text-align:center;
+        gap:6px;
+    }
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1050;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.navbar-brand{
+    font-weight:800;
+    color:#2e7d32!important;
+}
+
+.nav-link{
+    font-weight:600;
+    color:#333!important;
+}
+
+.nav-link:hover{
+    color:#2e7d32!important;
+}
+
+.dropdown-menu{
+    border:none;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* DESKTOP HOVER */
+@media(min-width:992px){
+    .nav-item.dropdown:hover > .dropdown-menu{
+        display:block;
+    }
+}
+
+/* 🔥 MOBILE NAVBAR FIX (CSS ONLY) */
+@media(max-width:991px){
+
+    .navbar-collapse{
+        background:#ffffff;
+        padding:15px;
+        border-radius:0 0 16px 16px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .navbar-nav{
+        gap:6px;
+    }
+
+    .nav-link{
+        padding:10px 14px;
+        border-radius:8px;
+    }
+
+    .dropdown-menu{
+        position:static;
+        box-shadow:none;
+        border-radius:10px;
+        margin-left:10px;
+    }
+}
+
+/* ================= PRICE LIST ================= */
+.price-section{
+    min-height:100vh;
+    background:#eeebeb;
+}
+
+.container-fluid{ padding:0; }
+
+.price-title h1{
+    font-size:38px;
+    color:#1b5e20;
+}
+
+.price-box{
+    display:grid;
+    grid-template-columns:1fr;
+}
+
+@media(min-width:992px){
+    .price-box{ grid-template-columns:1fr 1fr; }
+}
+
+.price-box > div{ padding:30px; }
+
+.price-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 10px;
+    border-bottom:1px solid #ccc;
+}
+
+.service-title{
+    font-weight:700;
+    color:#2e7d32;
+}
+
+.service-desc{ font-size:14px; }
+
+.service-price{
+    font-weight:700;
+    color:#1b5e20;
+}
+
+/* MOBILE PRICE FIX */
+@media(max-width:768px){
+    .price-item{ flex-wrap:wrap; }
+    .service-price{
+        width:100%;
+        text-align:right;
+        margin-top:6px;
+    }
+    .price-title h1{ font-size:28px; }
+}
+
+/* ================= BUTTON ================= */
+.btn-start{
+    background:linear-gradient(45deg,#43a047,#2e7d32);
+    color:#fff;
+    font-weight:600;
+    border-radius:30px;
+    padding:8px 22px;
+}
+.btn-start:hover{
+    background:linear-gradient(45deg,#2e7d32,#1b5e20);
+    transform:scale(1.05);
+}
+
+
+/* FOOTER */
+.footer{
+    background:#1b5e20;
+    color:#e8f5e9;
+}
+
+.footer h5{
+    font-weight:700;
+    color:#fff;
+}
+
+.footer a{
+    color:#e8f5e9;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    color:#a5d6a7;
+}
+
+.footer ul li{
+    margin-bottom:8px;
+}
+
+.social-icons a{
+    font-size:20px;
+    margin-right:15px;
+    color:#fff;
+}
+
+.social-icons a:hover{
+    color:#81c784;
+}
+
+.footer-bottom{
+    background:#0f3d14;
+    color:#c8e6c9;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+         <div id="homepage-start"></div>
+<!-- TOP BAR -->
+<!-- ===== TOP GREEN HEADER ===== -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <!-- LEFT -->
+    <div class="top-left">
+      <i class="bi bi-envelope"></i> info@sustainable.in
+      <span class="mx-2">|</span>
+      <i class="bi bi-shield-check"></i> Verify Certificate
+    </div>
+
+    <!-- CENTER -->
+    <div class="top-center d-none d-lg-block">
+      HAVE ANY QUESTION ? +91 97140 48905
+    </div>
+
+    <!-- RIGHT -->
+    <div class="top-right d-flex align-items-center">
+      <select class="city-select me-3">
+        <option>Select City : Surat</option>
+        <option>Select City : Navsari</option>
+        <option>Select City : Ahmedabad</option>
+      </select>
+<div class="social-icons">
+
+  <a href="https://unsplash.com/s/photos/nature" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-instagram"></i>
+  </a>
+
+  <a href="https://www.facebook.com/groups/270057916953034/" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-facebook"></i>
+  </a>
+
+  <a href="https://x.com/BeautyNature___?lang=en" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-twitter-x"></i>
+  </a>
+
+  <a href="https://chromewebstore.google.com/category/themes/nature?pli=1" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-google"></i>
+  </a>
+
+  <a href="https://www.nature-in.in/" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-linkedin"></i>
+  </a>
+
+  <a href="https://www.youtube.com/wondersofnature" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-youtube"></i>
+  </a>
+
+  <a href="https://wa.me/919714048905" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+</div>
+
+    </div>
+
+  </div>
+</div>
+<!-- ===== END TOP HEADER ===== -->
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white">
+<div class="container">
+<a class="navbar-brand me-5" href="#">🌱 A SUSTAINABLE FUTURE</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU + BUTTON RIGHT -->
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<!-- HOME -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="index.html">HOME</a>
+</li>
+
+<!-- ABOUT -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">PAGES</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="about.html">about us</a></li>
+<li><a class="dropdown-item" href="plans.html">future  plans</a></li>
+<!-- SUBMENU  PLANTS & TREES     -->
+
+<li class="dropdown-submenu">
+<a class="dropdown-item" href="#">PLANTS & TREES</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="https://www.bing.com/search?qs=SC&pq=indore+plants+img&sk=CSYN1&sc=4-17&pglt=43&q=indoor+plants+images&cvid=ab34b36201b243119cf220ca8a9b0187&gs_lcrp=EgRlZGdlKgYIARAAGEAyBggAEEUYOTIGCAEQABhAMgYIAhAAGEAyBggDEAAYQNIBCTEwMzc4ajBqMagCALACAA&FORM=ANNTA1&PC=U531">Indoor Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=outdoor+plants+images&form=HDRSC3&first=1 ">Outdoor Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=medicinal+plants+images&form=HDRSC3&first=1">Medicinal Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=Air+Purifying+Plants+images&form=HDRSC3&first=1">Air Purifying Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=fruit+trees+images&qs=CGS&pq=fruit+trees&sc=12-11&cvid=410E96107E574F4CABB1A33F6B3FBCC3&FORM=QBRE&sp=1&ghc=1&lq=0">Fruit trees</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=flowering+trees+images&qs=CGS&pq=flowering+trees&sc=12-15&cvid=C2F6B9B838C64007BF4E355CA87A0FAD&FORM=QBRE&sp=1&ghc=1&lq=0">Flowering trees</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=shade+trees+images&qs=CGS&pq=shade+trees&sc=12-11&cvid=2E704F2399244B0184F142A431F142F4&FORM=QBRE&sp=1&ghc=1&lq=0">Shade trees</a></li>
+</ul>
+</li>
+
+</ul>
+</li>
+
+
+<!-- SHOP -->
+<li class="nav-item">
+<a class="nav-link" href="shop.html" target="_self">BUY/SHOP</a>
+</li>
+
+<!-- GALLERY -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">GALLERY</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="natur.html">Nature Photos</a></li>
+<li><a class="dropdown-item" href="plant.html">Plant Photos</a></li>
+<li><a class="dropdown-item" href="eco.html">Eco Friendly Products photos</a></li>
+</ul>
+</li>
+
+
+<!-- BLOG -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">BLOG</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="blog.html">blog</a></li>
+<li><a class="dropdown-item" href="servies.html">all Services</a></li>
+<li><a class="dropdown-item" href="list.html">price list</a></li>
+<li><a class="dropdown-item" href="guides.html">gardening guides</a></li>
+</ul>
+</li>
+
+
+<!-- CONTACT -->
+<li class="nav-item">
+  <a class="nav-link" href="contect.html">CONTACT</a>
+</li>
+
+<!-- BUTTON -->
+<li class="nav-item ms-lg-3">
+<button class="btn btn-start" data-bs-toggle="modal" data-bs-target="#startForm">
+Get Started
+</button>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+<!-------heder end---------------------------------------------------------->
+
+<!--------------------------------------form start--------------------------------->
+<!-- GET STARTED FORM MODAL -->
+<div class="modal fade" id="startForm" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">🌱 Get Started With Us</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" placeholder="Enter your email">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Interested In</label>
+            <select class="form-select">
+              <option>Plants</option>
+              <option>Trees</option>
+              <option>Sustainable Living</option>
+              <option>Buying Plants</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="3" placeholder="Your message"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">
+            Submit
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!------------------------------------ end FORM MODAL------------------------------ -->
+
+<section class="price-section">
+<div class="container-fluid">
+
+<div class="price-title text-center py-4">
+    <h1 class="fw-bold">PRICE LIST</h1>
+</div>
+
+<div class="price-box">
+
+<!-- LEFT COLUMN -->
+<div>
+<div class="price-item"><div><div class="service-title">Tree Plantation</div><div class="service-desc">Planting trees for clean environment</div></div><div class="service-price">₹150 – ₹500</div></div>
+<div class="price-item"><div><div class="service-title">Lawn Maintenance</div><div class="service-desc">Regular lawn care & mowing</div></div><div class="service-price">₹1,000 – ₹3,000</div></div>
+<div class="price-item"><div><div class="service-title">Hedge Trimming</div><div class="service-desc">Shaping green boundaries</div></div><div class="service-price">₹800 – ₹2,000</div></div>
+<div class="price-item"><div><div class="service-title">Garden Cleaning</div><div class="service-desc">Seasonal garden cleanup</div></div><div class="service-price">₹1,200 – ₹4,000</div></div>
+<div class="price-item"><div><div class="service-title">Organic Compost Supply</div><div class="service-desc">Eco-friendly soil nutrients</div></div><div class="service-price">₹300 – ₹900</div></div>
+<div class="price-item"><div><div class="service-title">Indoor Plant Setup</div><div class="service-desc">Home & office plants</div></div><div class="service-price">₹500 – ₹5,000</div></div>
+<div class="price-item"><div><div class="service-title">Vertical Gardening</div><div class="service-desc">Wall & balcony green walls</div></div><div class="service-price">₹2,000 – ₹15,000</div></div>
+<div class="price-item"><div><div class="service-title">Fruit Tree Plantation</div><div class="service-desc">Mango, guava, lemon etc.</div></div><div class="service-price">₹300 – ₹1,500</div></div>
+<div class="price-item"><div><div class="service-title">Soil Testing</div><div class="service-desc">Check soil quality</div></div><div class="service-price">₹800 – ₹2,500</div></div>
+<div class="price-item"><div><div class="service-title">Drip Irrigation Setup</div><div class="service-desc">Water-saving irrigation</div></div><div class="service-price">₹3,000 – ₹18,000</div></div>
+</div>
+
+<!-- RIGHT COLUMN -->
+<div>
+<div class="price-item"><div><div class="service-title">Rainwater Harvesting</div><div class="service-desc">Save rainwater naturally</div></div><div class="service-price">₹8,000 – ₹50,000</div></div>
+<div class="price-item"><div><div class="service-title">Solar Garden Lights</div><div class="service-desc">Eco outdoor lighting</div></div><div class="service-price">₹1,500 – ₹10,000</div></div>
+<div class="price-item"><div><div class="service-title">Waste Segregation Setup</div><div class="service-desc">Dry & wet waste system</div></div><div class="service-price">₹2,000 – ₹8,000</div></div>
+<div class="price-item"><div><div class="service-title">Organic Pest Control</div><div class="service-desc">Chemical-free pest care</div></div><div class="service-price">₹600 – ₹2,500</div></div>
+<div class="price-item"><div><div class="service-title">Vermicomposting Unit</div><div class="service-desc">Home compost solution</div></div><div class="service-price">₹2,500 – ₹12,000</div></div>
+<div class="price-item"><div><div class="service-title">Landscape Design</div><div class="service-desc">Eco-friendly planning</div></div><div class="service-price">₹5,000 – ₹30,000</div></div>
+<div class="price-item"><div><div class="service-title">Corporate Green Projects</div><div class="service-desc">Office sustainability</div></div><div class="service-price">₹10,000+</div></div>
+<div class="price-item"><div><div class="service-title">Eco Workshop</div><div class="service-desc">Green awareness sessions</div></div><div class="service-price">₹2,000 – ₹10,000</div></div>
+<div class="price-item"><div><div class="service-title">Garden AMC</div><div class="service-desc">Annual maintenance contract</div></div><div class="service-price">₹12,000 – ₹60,000</div></div>
+<div class="price-item"><div><div class="service-title">Green Certification Help</div><div class="service-desc">Eco compliance support</div></div><div class="service-price">₹5,000 – ₹25,000</div></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer pt-5">
+<div class="container">
+<div class="row">
+
+<div class="col-lg-4 mb-4">
+<h5>🌱 A Sustainable Future</h5>
+<p>Promoting green energy and protecting nature for future generations.</p>
+</div>
+
+<div class="col-lg-4 mb-4">
+<h5>Quick Links</h5>
+<ul class="list-unstyled">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">Pages</a></li>
+<li><a href="shop.html">By/shop</a></li>
+<li><a href="natur.html">Gallery</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contect.html">Contect</a></li>
+</ul>
+</div>
+
+<div class="col-lg-4 col-md-12 mb-4">
+        <h5 class="mb-3">Contact Us</h5>
+
+        <p>
+          <i class="bi bi-geo-alt-fill me-2"></i>
+          <a href="https://www.google.com/maps/place/Gujarat" target="_blank">
+            Gujarat, India
+          </a>
+        </p>
+
+        <p>
+          <i class="bi bi-telephone-fill me-2"></i>
+          <a href="tel:+919714048905">
+            +91 97140 48905
+          </a>
+        </p>
+
+        <p>
+          <i class="bi bi-envelope-fill me-2"></i>
+          <a href="mailto:info@sustainable.in">
+            info@sustainable.in
+          </a>
+        </p>
+
+<div class="social-icons mt-3">
+          <a href="   https://www.facebook.com/groups/270057916953034/ " target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="  https://unsplash.com/s/photos/nature " target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="   https://x.com/BeautyNature___?lang=en " target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="  https://www.youtube.com/wondersofnature" target="_blank"><i class="bi bi-youtube"></i></a>
+          <a href="https://wa.me/919714048905" target="_blank"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+</div>
+
+</div>
+</div>
+
+<div class="footer-bottom text-center py-3">
+  © 2026 | Designed by <strong>Khushi Kalsariya</strong>
+</div>
+</footer>
+
+</body>
+</html>

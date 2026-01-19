@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Sustainable Future</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+
+<style>
+/* ================= GLOBAL ================= */
+html{ scroll-behavior:smooth; }
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f5f5f5;
+    color:#333;
+}
+
+/* ================= TOP BAR ================= */
+/* ===== TOP HEADER (GREEN BAR) ===== */
+.top-bar{
+    background:#2e7d32;
+    color:#fff;
+    font-size:14px;
+    padding:6px 0;
+}
+
+.top-bar i{
+    margin-right:5px;
+    font-size:13px;        /* 🔥 icon chhota */
+    vertical-align:middle;
+}
+
+.top-bar a{
+    color:#fff;
+    text-decoration:none;
+}
+
+.top-bar a:hover{
+    color:#c8e6c9;
+}
+
+/* Center text */
+.top-center{
+    font-weight:500;
+    letter-spacing:.3px;
+}
+
+/* City select */
+.city-select{
+    background:#2e7d32;
+    color:#fff;
+    border:1px solid #fff;
+    border-radius:4px;
+    padding:4px 10px;
+    font-size:13px;
+    outline:none;
+}
+
+.city-select option{
+    color:#000;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+    display:flex;
+    align-items:center;
+    gap:1px;
+}
+
+.social-icons a{
+    margin:0;
+    font-size:10px;
+    color:#fff;
+}
+
+.social-icons a:hover{
+    color:#c8e6c9;
+}
+
+.social-icons i{
+    margin-right:0 !important;
+}
+
+.social-icons i{
+    font-size:15px;   /* thoda bada, clean look */
+}
+
+
+/* Responsive */
+@media(max-width:991px){
+    .top-bar .container{
+        flex-direction:column;
+        text-align:center;
+        gap:6px;
+    }
+    .top-right{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+    .city-select{
+        margin-bottom:5px;
+    }
+}
+/*====================end top bar==================*/
+
+/* ================= NAVBAR ================= */
+.navbar{
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+.navbar-brand{
+    font-weight:800;
+    color:#2e7d32!important;
+}
+.nav-link{
+    font-weight:600;
+    color:#333!important;
+}
+.nav-link:hover{ color:#2e7d32!important; }
+
+.dropdown-menu{
+    border-radius:12px;
+    border:none;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+.dropdown-item:hover{
+    background:#e8f5e9;
+    color:#2e7d32;
+}
+
+/* Desktop hover dropdown */
+@media(min-width:992px){
+    .nav-item.dropdown:hover>.dropdown-menu{ display:block; }
+}
+
+/* ===== BOOTSTRAP 5 SUBMENU FIX ===== */
+.dropdown-submenu {
+  position: relative;
+}
+
+
+/* ================= BUTTON ================= */
+.btn-start{
+    background:linear-gradient(45deg,#43a047,#2e7d32);
+    color:#fff;
+    font-weight:600;
+    border-radius:30px;
+    padding:8px 22px;
+}
+.btn-start:hover{
+    background:linear-gradient(45deg,#2e7d32,#1b5e20);
+    transform:scale(1.05);
+}
+
+.footer{
+    background:#1b5e20;
+    color:#e8f5e9;
+}
+
+.footer h5{
+    font-weight:700;
+    color:#fff;
+}
+
+.footer a{
+    color:#e8f5e9;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    color:#a5d6a7;
+}
+
+.footer ul li{
+    margin-bottom:8px;
+}
+
+.social-icons a{
+    font-size:20px;
+    margin-right:15px;
+    color:#fff;
+}
+
+.social-icons a:hover{
+    color:#81c784;
+}
+
+.footer-bottom{
+    background:#0f3d14;
+    color:#c8e6c9;
+    font-size:13px;
+}
+
+
+</style>
+
+<body class="bg-light">
+
+  <div id="homepage-start"></div>
+<!-- TOP BAR -->
+<!-- ===== TOP GREEN HEADER ===== -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <!-- LEFT -->
+    <div class="top-left">
+      <i class="bi bi-envelope"></i> info@sustainable.in
+      <span class="mx-2">|</span>
+      <i class="bi bi-shield-check"></i> Verify Certificate
+    </div>
+
+    <!-- CENTER -->
+    <div class="top-center d-none d-lg-block">
+      HAVE ANY QUESTION ? +91 97140 48905
+    </div>
+
+    <!-- RIGHT -->
+    <div class="top-right d-flex align-items-center">
+      <select class="city-select me-3">
+        <option>Select City : Surat</option>
+        <option>Select City : Navsari</option>
+        <option>Select City : Ahmedabad</option>
+      </select>
+<div class="social-icons">
+
+  <a href="https://unsplash.com/s/photos/nature" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-instagram"></i>
+  </a>
+
+  <a href="https://www.facebook.com/groups/270057916953034/" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-facebook"></i>
+  </a>
+
+  <a href="https://x.com/BeautyNature___?lang=en" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-twitter-x"></i>
+  </a>
+
+  <a href="https://chromewebstore.google.com/category/themes/nature?pli=1" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-google"></i>
+  </a>
+
+  <a href="https://www.nature-in.in/" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-linkedin"></i>
+  </a>
+
+  <a href="https://www.youtube.com/wondersofnature" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-youtube"></i>
+  </a>
+
+  <a href="https://wa.me/919714048905" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+</div>
+
+    </div>
+
+  </div>
+</div>
+<!-- ===== END TOP HEADER ===== -->
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white">
+<div class="container">
+<a class="navbar-brand me-5" href="#">🌱 A SUSTAINABLE FUTURE</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- MENU + BUTTON RIGHT -->
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<!-- HOME -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="index.html">HOME</a>
+</li>
+
+<!-- ABOUT -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">PAGES</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="about.html">about us</a></li>
+<li><a class="dropdown-item" href="plans.html">future plans</a></li>
+<!-- SUBMENU  PLANTS & TREES     -->
+
+<li class="dropdown-submenu">
+<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">
+  PLANTS & TREES
+</a>
+<ul class="dropdown-menu dropdown-submenu">
+<li><a class="dropdown-item" href="https://www.bing.com/search?qs=SC&pq=indore+plants+img&sk=CSYN1&sc=4-17&pglt=43&q=indoor+plants+images&cvid=ab34b36201b243119cf220ca8a9b0187&gs_lcrp=EgRlZGdlKgYIARAAGEAyBggAEEUYOTIGCAEQABhAMgYIAhAAGEAyBggDEAAYQNIBCTEwMzc4ajBqMagCALACAA&FORM=ANNTA1&PC=U531">Indoor Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=outdoor+plants+images&form=HDRSC3&first=1 ">Outdoor Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=medicinal+plants+images&form=HDRSC3&first=1">Medicinal Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/images/search?q=Air+Purifying+Plants+images&form=HDRSC3&first=1">Air Purifying Plants</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=fruit+trees+images&qs=CGS&pq=fruit+trees&sc=12-11&cvid=410E96107E574F4CABB1A33F6B3FBCC3&FORM=QBRE&sp=1&ghc=1&lq=0">Fruit trees</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=flowering+trees+images&qs=CGS&pq=flowering+trees&sc=12-15&cvid=C2F6B9B838C64007BF4E355CA87A0FAD&FORM=QBRE&sp=1&ghc=1&lq=0">Flowering trees</a></li>
+<li><a class="dropdown-item" href="https://www.bing.com/search?q=shade+trees+images&qs=CGS&pq=shade+trees&sc=12-11&cvid=2E704F2399244B0184F142A431F142F4&FORM=QBRE&sp=1&ghc=1&lq=0">Shade trees</a></li>
+</ul>
+</li>
+
+</ul>
+</li>
+
+
+<!-- SHOP -->
+<li class="nav-item">
+<a class="nav-link" href="shop.html" target="_self">BUY/SHOP</a>
+</li>
+
+<!-- GALLERY -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">GALLERY</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="natur.html">Nature Photos</a></li>
+<li><a class="dropdown-item" href="plant.html">Plant Photos</a></li>
+<li><a class="dropdown-item" href="eco.html">Eco Friendly Products photos</a></li>
+</ul>
+</li>
+
+
+<!-- BLOG -->
+<li class="nav-item dropdown">
+<a class="nav-link" href="#" data-bs-toggle="dropdown">BLOG</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="blog.html">blog</a></li>
+<li><a class="dropdown-item" href="servies.html">all Services</a></li>
+<li><a class="dropdown-item" href="list.html">price list</a></li>
+<li><a class="dropdown-item" href="guides.html">gardening guides</a></li>
+</ul>
+</li>
+
+
+<!-- CONTACT -->
+<li class="nav-item">
+  <a class="nav-link" href="contect.html">CONTACT</a>
+</li>
+
+<!-- BUTTON -->
+<li class="nav-item ms-lg-3">
+<button class="btn btn-start" data-bs-toggle="modal" data-bs-target="#startForm">
+Get Started
+</button>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+<!-------heder end---------------------------------------------------------->
+
+<!--------------------------------------form start--------------------------------->
+<!-- GET STARTED FORM MODAL -->
+<div class="modal fade" id="startForm" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">🌱 Get Started With Us</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" placeholder="Enter your email">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Interested In</label>
+            <select class="form-select">
+              <option>Plants</option>
+              <option>Trees</option>
+              <option>Sustainable Living</option>
+              <option>Buying Plants</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="3" placeholder="Your message"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">
+            Submit
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!------------------------------------ end FORM MODAL------------------------------ -->
+
+<section class="py-5">
+  <div class="container">
+
+    <!-- TITLE -->
+    <div class="text-center mb-5">
+      <h1 class="fw-bold text-success">A Sustainable Future</h1>
+      <p class="text-secondary mx-auto" style="max-width:720px;">
+        Discover eco-friendly ideas, green innovations and sustainable
+        practices that help protect our planet for future generations.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- CARD 111111111111111-->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">20</div>Jun
+              </span>
+              <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae"
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Creative Garden Layouts for Every Space</h3>
+                <p class="text-secondary small">
+                  This month has been bustling with exciting developments in sustainable gardening.
+                </p>
+              </div>
+              <small class="text-muted">💬 9067 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS 222222222222222-->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src=" https://plantologyusa.com/cdn/shop/articles/modern-garden-layouts-with-contemporary-flair-869402.jpg?v=1725359878&width=480 "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Top Trends in Modern Garden Landscaping</h3>
+                <p class="text-secondary small">
+                  Innovative designs that support eco-balance and green living.
+                </p>
+              </div>
+              <small class="text-muted">💬 5672 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS333333333333333333333333 -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src="https://media.licdn.com/dms/image/v2/D5612AQFIJ1KmrK7wgA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1691776960839?e=2147483647&v=beta&t=CdkL35xeOPSKWW-Di5uGCpDVmt78xRGsLbBZ7BIM2I4 "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">DIY Tips for a Stunning Garden</h3>
+                <p class="text-secondary small">
+                     Easy eco-friendly ideas to upgrade your garden naturally.
+                </p>
+              </div>
+              <small class="text-muted">💬 8437 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS 44444444444444444-->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src=" https://images.squarespace-cdn.com/content/v1/66e7fb6467b01210e3de7071/1726569375780-Y1Y811J1ZW7HTLL9MFYL/Stylish+Courtyard+Water+Feature+loughbrough.jpg "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Low-Maintenance Garden Ideas</h3>
+                <p class="text-secondary small">
+                  Beautiful gardens that save water, time and effort.
+                </p>
+              </div>
+              <small class="text-muted">💬 9275 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS555555555555555555 -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src=" https://naturofarming.in/wp-content/uploads/2023/07/360_F_286022279_zTU2R0YbUwWRS9esGbtB2dUuEnWaZ3pO.jpg "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Organic Plant Care Techniques</h3>
+                <p class="text-secondary small">
+                        Natural methods to keep plants healthy and strong.
+                </p>
+              </div>
+              <small class="text-muted">💬 6542 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS666666666666666666 -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src=" https://d32m1btok6bzqh.cloudfront.net/wp-content/uploads/2023/03/GreenSpaces-copy.jpg "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Urban Green Spaces</h3>
+                <p class="text-secondary small">
+                  How greenery improves city life and air quality.
+                </p>
+              </div>
+              <small class="text-muted">💬 4583 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS 777777777777777-->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src="https://help.gardeningexpress.co.uk/wp-content/uploads/2023/06/7.png "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Water-Saving Gardening Methods</h3>
+                <p class="text-secondary small">
+                 Efficient irrigation techniques for sustainability
+                </p>
+              </div>
+              <small class="text-muted">💬 7839 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS88888888888888 -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src=" https://www.greenwavs.com/wp-content/uploads/2024/10/The-Benefits-of-Native-Plants-in-Landscaping.jpg "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Benefits of Native Plants</h3>
+                <p class="text-secondary small">
+                    Native plants support biodiversity and soil health.
+                </p>
+              </div>
+              <small class="text-muted">💬 2899 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS999999999999999999 -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src=" https://earthwisehauling.com/wp-content/uploads/2024/03/Eco-Friendly-Landscaping.jpg "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Eco-Friendly Landscaping</h3>
+                <p class="text-secondary small">
+                    Design ideas that protect nature and wildlife.
+                </p>
+              </div>
+              <small class="text-muted">💬 9954 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- COPY SAME STRUCTURE FOR OTHER CARDS 10-->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+          <div class="row g-0 h-100">
+            <div class="col-md-6 position-relative">
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 p-2 fs-6">
+                <div class="fw-bold fs-4">21</div>Jun
+              </span>
+              <img src=" https://thesustainablebrandsjournal.com/wp-content/uploads/2024/03/Untitled-design-77.jpg "
+                   class="img-fluid h-100 w-100 object-fit-cover rounded-start-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between p-4">
+              <div>
+                <h3 class="fw-bold text-success">Future of Green Living</h3>
+                <p class="text-secondary small">
+                 Sustainable habits that shape a better tomorrow.
+                </p>
+              </div>
+              <small class="text-muted">💬 9993 Comments</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer pt-5">
+<div class="container">
+<div class="row">
+
+<div class="col-lg-4 mb-4">
+<h5>🌱 A Sustainable Future</h5>
+<p>Promoting green energy and protecting nature for future generations.</p>
+</div>
+
+<div class="col-lg-4 mb-4">
+<h5>Quick Links</h5>
+<ul class="list-unstyled">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">Pages</a></li>
+<li><a href="shop.html">By/shop</a></li>
+<li><a href="natur.html">Gallery</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contect.html">Contect</a></li>
+</ul>
+</div>
+
+<div class="col-lg-4 col-md-12 mb-4">
+        <h5 class="mb-3">Contact Us</h5>
+
+        <p>
+          <i class="bi bi-geo-alt-fill me-2"></i>
+          <a href="https://www.google.com/maps/place/Gujarat" target="_blank">
+            Gujarat, India
+          </a>
+        </p>
+
+        <p>
+          <i class="bi bi-telephone-fill me-2"></i>
+          <a href="tel:+919714048905">
+            +91 97140 48905
+          </a>
+        </p>
+
+        <p>
+          <i class="bi bi-envelope-fill me-2"></i>
+          <a href="mailto:info@sustainable.in">
+            info@sustainable.in
+          </a>
+        </p>
+
+<div class="social-icons mt-3">
+          <a href="   https://www.facebook.com/groups/270057916953034/ " target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="  https://unsplash.com/s/photos/nature " target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="   https://x.com/BeautyNature___?lang=en " target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="  https://www.youtube.com/wondersofnature" target="_blank"><i class="bi bi-youtube"></i></a>
+          <a href="https://wa.me/919714048905" target="_blank"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+</div>
+
+</div>
+</div>
+
+<div class="footer-bottom text-center py-3">
+  © 2026 | Designed by <strong>Khushi Kalsariya</strong>
+</div>
+</footer>
+
+</body>
+</html>
